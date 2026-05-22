@@ -36,9 +36,12 @@ usage:
 	@echo "-------------------------------------------------------------------------"
 	@echo "Makefile for boundary integral examplee, please specify what to make:"
 	@echo ""
+	@echo "  make helmholtz/"
+	@echo "           dir_iter1 ............... dirichlet b.c., solve iteratively"
+	@echo ""
 	@echo "  make maxwell/"
 	@echo "         pec/"
-	@echo "           aumfie .................. solve the mfie, then resolve for charge"
+	@echo "           aumfie .................. solve mfie, re-solve for charge"
 	@echo "           efie_rwg_open ........... scattering from an open surface"
 	@echo "                                     using the electric field int eq"
 	@echo "           nrccie................... scattering using the non-resonant"
@@ -71,7 +74,9 @@ usage:
 
 
 
-
+#
+# maxwell examples
+#
 
 maxwell/pec/aumfie: maxwell/pec/em_aumfie_example.o
 	mkdir -p build
@@ -89,6 +94,26 @@ maxwell/pec/nrccie: maxwell/pec/em_nrccie_example.o
 	$(FC) $(FFLAGS) -o build/em_nrccie_example maxwell/pec/em_nrccie_example.o $(FEND)
 	cd ./build && ./em_nrccie_example
 
+
+#
+# helmholtz examples
+#
+helmholtz/dir_iter1: helmholtz/helm_dir_iter1.o
+	mkdir -p build
+	rm -f build/*
+	$(FC) $(FFLAGS) -o build/helm_dir_iter1 helmholtz/helm_dir_iter1.o $(FEND)
+#	cd ./build && ./helm_dir_iter1
+
+helmholtz/dir_scatmat: helmholtz/helm_dir_scatmat.o
+	mkdir -p build
+	rm -f build/*
+	$(FC) $(FFLAGS) -o build/helm_dir_scatmat helmholtz/helm_dir_scatmat.o $(FEND)
+#	cd ./build && ./helm_dir_iter1
+
+
+
+
 clean:
+	rm -f helmholtz/*.o
 	rm -f maxwell/pec/*.o
 	rm -f build/*
